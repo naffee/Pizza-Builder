@@ -1,0 +1,204 @@
+/* Custom animations */
+@keyframes fadeInBounce {
+    0% { opacity: 0; transform: scale(0.5); }
+    70% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes bubble {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes drive {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(500px); }
+}
+
+@keyframes dust {
+    0% { opacity: 0.7; transform: scaleX(1); }
+    100% { opacity: 0; transform: scaleX(2); }
+}
+
+@keyframes steam {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-30px) scale(1.5); opacity: 0; }
+}
+
+@keyframes vanSteam {
+    0% { transform: translateY(0) scale(0.5); opacity: 0.7; }
+    50% { transform: translateY(-15px) scale(1); opacity: 0.5; }
+    100% { transform: translateY(-30px) scale(1.5); opacity: 0; }
+}
+
+@keyframes cheeseMelt {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.fade-in-bounce {
+    animation: fadeInBounce 0.5s ease-out forwards;
+}
+
+.fade-out {
+    animation: fadeOut 0.3s ease-in forwards;
+}
+
+.bubble {
+    animation: bubble 1.5s infinite;
+}
+
+.drive {
+    animation: drive 2s linear forwards;
+}
+
+.dust {
+    animation: dust 1s infinite;
+}
+
+.steam {
+    animation: steam 2s infinite;
+}
+
+.van-steam {
+    animation: vanSteam 1.5s infinite;
+}
+
+.cheese-melt {
+    animation: cheeseMelt 1s ease-out forwards;
+}
+
+.topping {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.topping.active {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.3s ease-out;
+}
+
+.oven {
+    position: relative;
+    width: 16rem;
+    height: 16rem;
+    background-color: #f8bbd0;
+    border-radius: 1rem;
+    border: 4px solid #f48fb1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.oven-door {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(244, 143, 177, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.oven-handle {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background-color: #f8bbd0;
+    border: 2px solid #f48fb1;
+}
+
+.heat {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 2rem;
+    background: linear-gradient(to top, rgba(244, 143, 177, 0.3), transparent);
+}
+
+.pizza-box {
+    width: 12rem;
+    height: 12rem;
+    background-color: #f8bbd0;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(244, 143, 177, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pizza-box-inner {
+    width: 10rem;
+    height: 10rem;
+    background-color: #f48fb1;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.road {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 2rem;
+    background-color: #e1bee7;
+}
+
+.road-line {
+    position: absolute;
+    bottom: 1rem;
+    width: 100%;
+    height: 0.25rem;
+    background-color: #ce93d8;
+}
+
+.price-tag {
+    background-color: #ce93d8;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px -1px rgba(206, 147, 216, 0.3);
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.extra-btn {
+    background-color: #bbdefb;
+    color: #5c6bc0;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    margin-top: 0.25rem;
+    transition: all 0.2s;
+    border: 1px solid #90caf9;
+}
+
+.extra-btn:hover {
+    background-color: #90caf9;
+    transform: scale(1.05);
+}
+
+body {
+    background: linear-gradient(135deg, #f8bbd0 0%, #e1bee7 50%, #bbdefb 100%);
+}
+
+.pizza-display {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.pizza-svg {
+    width: 100%;
+    height: 100%;
+}

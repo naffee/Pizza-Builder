@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Pizza Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="max-w-4xl w-full bg-white bg-opacity-90 backdrop-blur-sm rounded-3xl shadow-xl p-6 md:p-8 border-2 border-pink-200">
+        <h1 class="text-4xl font-bold text-pink-500 mb-2 text-center">Pizza Builder</h1>
+        <p class="text-purple-500 mb-8 text-center">Create your perfect pizza!</p>
+        
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Pizza Display Area -->
+            <div class="flex-1 flex flex-col items-center">
+                <div class="relative w-full h-80 flex items-center justify-center mb-6">
+                    <!-- Pizza Container -->
+                    <div id="pizza-container" class="w-full h-full flex flex-col items-center justify-center">
+                        <div class="pizza-display">
+                            <svg id="pizza-svg" class="pizza-svg" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Pizza will be drawn here -->
+                            </svg>
+                        </div>
+                        <div id="price-display" class="price-tag">$5.00</div>
+                    </div>
+                    
+                    <!-- Oven Container (hidden by default) -->
+                    <div id="oven-container" class="w-full h-full flex flex-col items-center justify-center hidden">
+                        <div class="oven">
+                            <div class="oven-door">
+                                <div class="oven-handle"></div>
+                            </div>
+                            <div id="oven-pizza" class="relative">
+                                <svg id="oven-svg" class="pizza-svg" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Pizza will be drawn here -->
+                                </svg>
+                            </div>
+                            <div class="heat"></div>
+                        </div>
+                        <p class="mt-4 text-pink-500 font-medium">Baking your pizza...</p>
+                    </div>
+                    
+                    <!-- Delivery Container (hidden by default) -->
+                    <div id="delivery-container" class="w-full h-32 flex flex-col items-center justify-center hidden">
+                        <div id="delivery-stage" class="relative w-full h-32 flex items-center justify-center overflow-hidden">
+                            <!-- Delivery animation will be inserted here -->
+                        </div>
+                        <p id="delivery-text" class="mt-4 text-purple-500 font-medium">Packaging your pizza...</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button id="bake-btn" class="px-6 py-3 bg-pink-400 text-white rounded-full font-semibold hover:bg-pink-500 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed transition-all shadow-md">
+                        Bake Pizza
+                    </button>
+                    <button id="deliver-btn" class="px-6 py-3 bg-purple-400 text-white rounded-full font-semibold hover:bg-purple-500 hidden transition-all shadow-md">
+                        Deliver Pizza
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Controls Area -->
+            <div class="flex-1">
+                <!-- Sauce Selector -->
+                <div>
+                    <h2 class="text-xl font-bold text-pink-500 mb-4">Choose Your Sauce</h2>
+                    <div class="flex gap-4">
+                        <button class="sauce-option flex-1 flex flex-col items-center justify-center p-4 rounded-xl border-2 border-pink-400 shadow-md bg-pink-50" data-sauce="tomato">
+                            <div class="w-12 h-12 rounded-full bg-red-500 mb-2"></div>
+                            <span class="text-sm font-medium text-pink-700">Tomato</span>
+                        </button>
+                        <button class="sauce-option flex-1 flex flex-col items-center justify-center p-4 rounded-xl border-2 border-purple-200 hover:border-purple-300 bg-purple-50" data-sauce="white">
+                            <div class="w-12 h-12 rounded-full bg-gray-200 mb-2"></div>
+                            <span class="text-sm font-medium text-purple-700">White</span>
+                        </button>
+                        <button class="sauce-option flex-1 flex flex-col items-center justify-center p-4 rounded-xl border-2 border-purple-200 hover:border-purple-300 bg-purple-50" data-sauce="bbq">
+                            <div class="w-12 h-12 rounded-full bg-amber-700 mb-2"></div>
+                            <span class="text-sm font-medium text-purple-700">BBQ</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Toppings Menu -->
+                <div class="mt-6">
+                    <h2 class="text-xl font-bold text-pink-500 mb-4">Choose Your Toppings</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="topping-option flex flex-col items-center justify-center p-3 rounded-xl border-2 border-purple-200 hover:border-purple-300 bg-purple-50" data-topping="cheese" data-price="1.50">
+                            <span class="text-2xl mb-1">🧀</span>
+                            <span class="text-sm font-medium text-purple-700">Cheese</span>
+                            <span class="text-xs text-purple-500">+$1.50</span>
+                            <button class="extra-btn hidden">Add Extra</button>
+                        </div>
+                        <div class="topping-option flex flex-col items-center justify-center p-3 rounded-xl border-2 border-purple-200 hover:border-purple-300 bg-purple-50" data-topping="pepperoni" data-price="1.50">
+                            <span class="text-2xl mb-1">🍕</span>
+                            <span class="text-sm font-medium text-purple-700">Pepperoni</span>
+                            <span class="text-xs text-purple-500">+$1.50</span>
+                            <button class="extra-btn hidden">Add Extra</button>
+                        </div>
+                        <div class="topping-option flex flex-col items-center justify-center p-3 rounded-xl border-2 border-purple-200 hover:border-purple-300 bg-purple-50" data-topping="mushrooms" data-price="1.50">
+                            <span class="text-2xl mb-1">🍄</span>
+                            <span class="text-sm font-medium text-purple-700">Mushrooms</span>
+                            <span class="text-xs text-purple-500">+$1.50</span>
+                            <button class="extra-btn hidden">Add Extra</button>
+                        </div>
+                        <div class="topping-option flex flex-col items-center justify-center p-3 rounded-xl border-2 border-purple-200 hover:border-purple-300 bg-purple-50" data-topping="onions" data-price="1.50">
+                            <span class="text-2xl mb-1">🧅</span>
+                            <span class="text-sm font-medium text-purple-700">Onions</span>
+                            <span class="text-xs text-purple-500">+$1.50</span>
+                            <button class="extra-btn hidden">Add Extra</button>
+                        </div>
+                        <div class="topping-option flex flex-col items-center justify-center p-3 rounded-xl border-2 border-purple-200 hover:border-purple-300 bg-purple-50" data-topping="peppers" data-price="1.50">
+                            <span class="text-2xl mb-1">🫑</span>
+                            <span class="text-sm font-medium text-purple-700">Peppers</span>
+                            <span class="text-xs text-purple-500">+$1.50</span>
+                            <button class="extra-btn hidden">Add Extra</button>
+                        </div>
+                        <div class="topping-option flex flex-col items-center justify-center p-3 rounded-xl border-2 border-purple-200 hover:border-purple-300 bg-purple-50" data-topping="olives" data-price="1.50">
+                            <span class="text-2xl mb-1">🫒</span>
+                            <span class="text-sm font-medium text-purple-700">Olives</span>
+                            <span class="text-xs text-purple-500">+$1.50</span>
+                            <button class="extra-btn hidden">Add Extra</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
